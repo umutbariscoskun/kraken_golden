@@ -9,7 +9,8 @@ import 'package:kraken_golden/my_home_page.dart';
 import 'package:mocktail/mocktail.dart';
 import 'helpers/helpers.dart';
 
-class MockCounterCubit extends MockCubit<CounterState> implements CounterCubit {}
+class MockCounterCubit extends MockCubit<CounterState>
+    implements CounterCubit {}
 
 void main() {
   group('MyHomePage', () {
@@ -29,7 +30,8 @@ void main() {
     testWidgets('should display title and counter', (tester) async {
       await tester.pumpAppWithBloc(widget, counterCubit: mockCounterCubit);
       expect(find.text('Flutter Demo Home Page'), findsOneWidget);
-      expect(find.text('You have pushed the button this many times:'), findsOneWidget);
+      expect(find.text('You have pushed the button this many times:'),
+          findsOneWidget);
       expect(find.text('0'), findsOneWidget);
       expect(find.byIcon(Icons.add), findsOneWidget);
     });
@@ -46,10 +48,6 @@ void main() {
       goldenTest(
         'should render MyHomePage with different device sizes',
         fileName: 'my_home_page_device_variants',
-        tags: ['golden'],
-        pumpBeforeTest: (tester) async {
-          await tester.pump();
-        },
         builder: () => GoldenTestGroup(
           children: [
             GoldenTestDeviceScenario(
